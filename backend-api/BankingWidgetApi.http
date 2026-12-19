@@ -1,0 +1,6 @@
+@BankingWidgetApi_HostAddress = http://localhost:5198
+
+GET {{BankingWidgetApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
