@@ -19,7 +19,7 @@ const accounts = ref([
 const transactions = ref([
   { id: 1, date: 'Dec 19', merchant: 'QuikTrip #0042 - Tulsa', amount: -42.18, status: 'Pending' },
   { id: 2, date: 'Dec 18', merchant: 'Braum’s Ice Cream & Dairy', amount: -16.85, status: 'Posted' },
-  { id: 3, date: 'Dec 15', merchant: 'Direct Deposit - Payroll', amount: 2450.00, status: 'Posted' },
+  { id: 3, date: 'Dec 15', merchant: 'Direct Deposit - TTCU Payroll', amount: 2450.00, status: 'Posted' },
   { id: 4, date: 'Dec 14', merchant: 'Public Service Co. of Oklahoma', amount: -134.20, status: 'Posted' },
   { id: 5, date: 'Dec 12', merchant: 'Reasor’s Foods - Sapulpa', amount: -118.64, status: 'Posted' },
   { id: 6, date: 'Dec 10', merchant: 'Dividend Credit - Kasasa Cash', amount: 12.94, status: 'Posted' },
@@ -68,14 +68,14 @@ function submitTransfer() {
     return
   }
 
-  // 1. NEW: Prevent paying more than the current credit card balance
+  // Prevent paying more than the current credit card balance
   if (dest.type === 'credit' && amount > dest.balance) {
     feedbackType.value = 'error'
     feedbackMessage.value = `Payment cannot exceed the current card balance of $${dest.balance.toFixed(2)}.`
     return
   }
 
-  // 2. UPDATED: Reduce balance if paying a credit card; increase balance if transferring to deposits
+  // Reduce balance if paying a credit card; increase balance if transferring to deposits
   source.balance -= amount
   if (dest.type === 'credit') {
     dest.balance -= amount
@@ -83,7 +83,7 @@ function submitTransfer() {
     dest.balance += amount
   }
 
-  // 3. UPDATED: Label the activity item as a Card Payment vs. Internal Transfer
+  // Label the activity item as a Card Payment vs. Internal Transfer
   transactions.value.unshift({
     id: Date.now(),
     date: 'Today',
@@ -103,12 +103,6 @@ function submitTransfer() {
   transferAmount.value = ''
 }
 
-  feedbackType.value = 'success'
-  feedbackMessage.value = amount >= 10000
-    ? `Transfer of $${amount.toFixed(2)} processed and flagged for standard BSA compliance logging.`
-    : `Successfully transferred $${amount.toFixed(2)} to ${dest.name}.`
-  transferAmount.value = ''
-}
 </script>
 
 <template>
