@@ -7,13 +7,13 @@ const props = defineProps({
 })
 
 const accounts = ref([
-  { id: 'chk-01', type: 'deposit', name: 'TTCU Kasasa Cash Checking', number: 'x1042', balance: 4825.50, rateLabel: '3.25% APY' },
-  { id: 'sav-02', type: 'deposit', name: 'Primary Share Savings', number: 'x1001', balance: 18450.00, rateLabel: '1.15% APY' },
-  { id: 'mm-03', type: 'deposit', name: 'High-Yield Money Market', number: 'x2088', balance: 32500.00, rateLabel: '4.10% APY' },
-  { id: 'cd-04', type: 'deposit', name: '12-Month Share Certificate', number: 'x4410', balance: 15000.00, rateLabel: '4.65% APY' },
-  { id: 'club-05', type: 'deposit', name: 'Holiday Club Savings', number: 'x1099', balance: 1240.00, rateLabel: '1.25% APY' },
-  { id: 'cc-06', type: 'credit', name: 'TTCU Platinum Rewards Visa', number: 'x8831', balance: 1420.75, rateLabel: '14.99% APR' },
-  { id: 'cc-07', type: 'credit', name: 'TTCU Cash Back Visa Signature', number: 'x9104', balance: 485.20, rateLabel: '17.49% APR' }
+  { id: 'chk-01', type: 'deposit', name: 'Bills & Expenses (Classic Checking)', number: 'x1042', balance: 15825.50, rateLabel: '0.15% APY' },
+  { id: 'chk-02', type: 'deposit', name: 'Entertainment (Free Checking)', number: 'x1088', balance: 5000.00, rateLabel: '0.00% APY' },
+  { id: 'sav-03', type: 'deposit', name: 'CC Payoff Fund (Share Savings)', number: 'x1001', balance: 10250.00, rateLabel: '0.30% APY' },
+  { id: 'sav-04', type: 'deposit', name: 'TTCU LevelUp Savings', number: 'x2045', balance: 40620.00, rateLabel: '3.00% APY' },
+  { id: 'cd-05', type: 'deposit', name: '12-Month Share Certificate', number: 'x4410', balance: 15000.00, rateLabel: '4.15% APY' },
+  { id: 'cc-06', type: 'credit', name: 'TTCU Visa Platinum', number: 'x8831', balance: 1420.75, rateLabel: '14.99% APR' },
+  { id: 'cc-07', type: 'credit', name: 'TTCU Visa CashBack', number: 'x9104', balance: 485.20, rateLabel: '17.49% APR' }
 ])
 
 const transactions = ref([
@@ -22,7 +22,7 @@ const transactions = ref([
   { id: 3, date: 'Dec 15', merchant: 'Direct Deposit - TTCU Payroll', amount: 2450.00, status: 'Posted' },
   { id: 4, date: 'Dec 14', merchant: 'Public Service Co. of Oklahoma', amount: -134.20, status: 'Posted' },
   { id: 5, date: 'Dec 12', merchant: 'Reasor’s Foods - Sapulpa', amount: -118.64, status: 'Posted' },
-  { id: 6, date: 'Dec 10', merchant: 'Dividend Credit - Kasasa Cash', amount: 12.94, status: 'Posted' },
+  { id: 6, date: 'Dec 10', merchant: 'Member Rewards Dividend - TTCU', amount: 12.94, status: 'Posted' },
   { id: 7, date: 'Dec 08', merchant: 'Woodland Hills Mall - Tulsa', amount: -89.50, status: 'Posted' }
 ])
 
@@ -109,12 +109,12 @@ function submitTransfer() {
   <section class="ttcu-widget" aria-labelledby="widget-heading">
     <header class="widget-header">
       <div>
-        <span class="badge">Alkami ORB Widget • Iris UI</span>
-        <h2 id="widget-heading">Member Account Summary</h2>
+        <span class="badge">TTCU Digital Banking</span>
+        <h2 id="widget-heading">Account Overview</h2>
         <p class="subtitle">Welcome back, {{ memberName }} (Member {{ memberNumber }})</p>
       </div>
       <div class="total-box">
-        <span class="label">Total Deposit Balance</span>
+        <span class="label">Available Balance</span>
         <strong class="total-amount">{{ totalBalance }}</strong>
       </div>
     </header>
