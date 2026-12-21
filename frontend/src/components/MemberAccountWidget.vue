@@ -26,8 +26,8 @@ const transactions = ref([
   { id: 7, date: 'Dec 08', merchant: 'Woodland Hills Mall - Tulsa', amount: -89.50, status: 'Posted' }
 ])
 
-const fromAccount = ref('sav-02')
-const toAccount = ref('chk-01')
+const fromAccount = ref('chk-01')
+const toAccount = ref('chk-02')
 const transferAmount = ref('')
 const feedbackMessage = ref('')
 const feedbackType = ref('')

@@ -18,8 +18,13 @@ public class AccountsController : ControllerBase
     {
         var accounts = new[]
         {
-            new { Id = "chk-01", Name = "TTCU Kasasa Cash Checking", Number = "x1042", Balance = 4825.50m, Apy = "3.25% APY" },
-            new { Id = "sav-02", Name = "Primary Share Savings", Number = "x1001", Balance = 18450.00m, Apy = "1.15% APY" }
+            new { Id = "chk-01", Type = "deposit", Name = "Bills & Expenses (Classic Checking)", Number = "x1042", Balance = 15825.50m, RateLabel = "0.15% APY" },
+            new { Id = "chk-02", Type = "deposit", Name = "Entertainment (Free Checking)", Number = "x1088", Balance = 5000.00m, RateLabel = "0.00% APY" },
+            new { Id = "sav-03", Type = "deposit", Name = "CC Payoff Fund (Share Savings)", Number = "x1001", Balance = 10250.00m, RateLabel = "0.30% APY" },
+            new { Id = "sav-04", Type = "deposit", Name = "TTCU LevelUp Savings", Number = "x2045", Balance = 40620.00m, RateLabel = "3.00% APY" },
+            new { Id = "cd-05", Type = "deposit", Name = "12-Month Share Certificate", Number = "x4410", Balance = 15000.00m, RateLabel = "4.15% APY" },
+            new { Id = "cc-06", Type = "credit", Name = "TTCU Visa Platinum", Number = "x8831", Balance = 1420.75m, RateLabel = "14.99% APR" },
+            new { Id = "cc-07", Type = "credit", Name = "TTCU Visa CashBack", Number = "x9104", Balance = 485.20m, RateLabel = "17.49% APR" }
         };
 
         return Ok(new { MemberId = memberId, Accounts = accounts });
@@ -31,16 +36,23 @@ public class AccountsController : ControllerBase
         if (request.Amount <= 0)
             return BadRequest(new { Error = "Transfer amount must be greater than zero." });
 
+        if (request.FromAccountId == request.ToAccountId)
+            return BadRequest(new { Error = "Source and destination accounts must be different." });
+
+        bool isCardPayment = request.ToAccountId.StartsWith("cc-", StringComparison.OrdinalIgnoreCase);
         bool requiresBsaAudit = request.Amount >= 10000m;
+
         if (requiresBsaAudit)
         {
-            _logger.LogInformation("BSA Compliance Flag: Transfer of {Amount} from {From} to {To}",
+            _logger.LogInformation("BSA Compliance Flag: {Type} of {Amount} from {From} to {To}",
+                isCardPayment ? "Card Payment" : "Transfer",
                 request.Amount, request.FromAccountId, request.ToAccountId);
         }
 
         return Ok(new
         {
             TransactionId = Guid.NewGuid(),
+            TransactionType = isCardPayment ? "Card Payment" : "Internal Transfer",
             Status = requiresBsaAudit ? "BSA Review Logged" : "Completed",
             TimestampUtc = DateTime.UtcNow
         });
