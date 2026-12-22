@@ -1,6 +1,38 @@
 @BankingWidgetApi_HostAddress = http://localhost:5198
 
-GET {{BankingWidgetApi_HostAddress}}/weatherforecast/
+### Fetch Member Accounts (5 Deposits + 2 Credit Cards)
+GET {{BankingWidgetApi_HostAddress}}/api/v1/accounts/M-4821
+Accept: application/json
+
+###
+
+### Execute Internal Transfer (CC Payoff Fund -> Bills & Expenses)
+POST {{BankingWidgetApi_HostAddress}}/api/v1/accounts/transfer
+Content-Type: application/json
+
+{
+  "fromAccountId": "sav-03",
+  "toAccountId": "chk-01",
+  "amount": 250.00
+}
+
+###
+
+### Execute Credit Card Payment (CC Payoff Fund -> TTCU Visa Platinum)
+POST {{BankingWidgetApi_HostAddress}}/api/v1/accounts/transfer
+Content-Type: application/json
+
+{
+  "fromAccountId": "sav-03",
+  "toAccountId": "cc-06",
+  "amount": 150.00
+}
+
+###
+
+### Validate OAuth2 / JWT Member Session
+GET {{BankingWidgetApi_HostAddress}}/api/v1/auth/session
+Authorization: Bearer demo-token
 Accept: application/json
 
 ###
