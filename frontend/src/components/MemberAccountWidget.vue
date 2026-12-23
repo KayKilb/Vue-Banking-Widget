@@ -19,7 +19,7 @@ const accounts = ref([
 const transactions = ref([
   { id: 1, date: 'Dec 19', merchant: 'QuikTrip #0042 - Tulsa', amount: -42.18, status: 'Pending' },
   { id: 2, date: 'Dec 18', merchant: 'Braum’s Ice Cream & Dairy', amount: -16.85, status: 'Posted' },
-  { id: 3, date: 'Dec 15', merchant: 'Direct Deposit - TTCU Payroll', amount: 2450.00, status: 'Posted' },
+  { id: 3, date: 'Dec 15', merchant: 'Direct Deposit - TTCU Payroll', amount: 3450.00, status: 'Posted' },
   { id: 4, date: 'Dec 14', merchant: 'Public Service Co. of Oklahoma', amount: -134.20, status: 'Posted' },
   { id: 5, date: 'Dec 12', merchant: 'Reasor’s Foods - Sapulpa', amount: -118.64, status: 'Posted' },
   { id: 6, date: 'Dec 10', merchant: 'Member Rewards Dividend - TTCU', amount: 12.94, status: 'Posted' },
