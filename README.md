@@ -7,13 +7,13 @@ A modular, WCAG-accessible **Account Overview, Quick Transfer, & Card Payment** 
 ## Widget Preview
 
 ### Account Overview & Nicknamed Shares
-![TTCU Digital Banking Account Overview](docs/images/account-overview.png)
+![TTCU Digital Banking Account Overview](docs/images/AccountOverview.png)
 
 ### Quick Transfer & Card Payment
-![Quick Transfer and Card Payment Form](docs/images/quick-transfer.png)
+![Quick Transfer and Card Payment Form](docs/images/QuickTransferCardPayment.png)
 
 ### Recent Activity Feed
-![Recent Activity Ledger](docs/images/recent-activity.png)
+![Recent Activity Ledger](docs/images/RecentActivity.png)
 
 ---
 
