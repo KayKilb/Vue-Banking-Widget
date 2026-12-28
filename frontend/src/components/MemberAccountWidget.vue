@@ -1,13 +1,30 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { languages } from './locales/languages.js'
-
-const currentLang = ref('en')
-const t = computed(() => languages[currentLang.value])
+import { ref, computed, onMounted } from 'vue'
 
 const props = defineProps({
   memberName: { type: String, default: 'Kaylene Hess' },
   memberNumber: { type: String, default: '•••• 4821' }
+})
+
+onMounted(() => {
+  window.googleTranslateElementInit = () => {
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: 'en',
+        includedLanguages: 'en,es,vi,hmn',
+        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+      },
+      'google_translate_element'
+    )
+  }
+
+  if (!document.getElementById('google-translate-script')) {
+    const script = document.createElement('script')
+    script.id = 'google-translate-script'
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    script.async = true
+    document.body.appendChild(script)
+  }
 })
 
 const sectionsOpen = ref({ accounts: true, transfer: true, activity: true })
@@ -29,9 +46,9 @@ const transactions = ref([
   { id: 3, date: 'Dec 18', merchant: 'The Hulett Collection, Fine Art - Tulsa', amount: -3500.85, status: 'Posted' },
   { id: 4, date: 'Dec 15', merchant: 'Direct Deposit - TTCU Payroll', amount: 3333.00, status: 'Posted' },
   { id: 5, date: 'Dec 14', merchant: 'TTCU Auto Loan Payment', amount: -385.00, status: 'Posted' },
-  { id: 6, date: 'Dec 12', merchant: 'Reasor’s Foods - Sapulpa', amount: -118.64, status: 'Posted' },
+  { id: 6, date: 'Dec 12', merchant: 'Reasor’s Foods - Tulsa', amount: -218.64, status: 'Posted' },
   { id: 7, date: 'Dec 10', merchant: 'Member Rewards Dividend - TTCU', amount: 12.94, status: 'Posted' },
-  { id: 8, date: 'Dec 08', merchant: 'Woodland Hills Mall - Tulsa', amount: -89.50, status: 'Posted' }
+  { id: 8, date: 'Dec 08', merchant: 'Barnes and Noble - Tulsa', amount: -89.50, status: 'Posted' }
 ])
 
 const fromAccount = ref('')
@@ -41,6 +58,10 @@ const feedbackMessage = ref('')
 const feedbackType = ref('')
 
 const depositAccounts = computed(() => accounts.value.filter(acc => acc.type === 'deposit'))
+const checkingAccounts = computed(() => accounts.value.filter(acc => acc.id.startsWith('chk')))
+const savingsAccounts = computed(() => accounts.value.filter(acc => acc.id.startsWith('sav')))
+const loanAndCreditAccounts = computed(() => accounts.value.filter(acc => acc.type === 'loan' || acc.type === 'credit'))
+
 const totalBalance = computed(() =>
   depositAccounts.value.reduce((sum, acc) => sum + acc.balance, 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 )
@@ -120,9 +141,12 @@ function submitTransfer() {
         <h2 id="widget-heading">Account Overview</h2>
         <p class="subtitle">Welcome back, {{ memberName }} (Member {{ memberNumber }})</p>
       </div>
-      <div class="total-box">
-        <span class="label">Available Balance</span>
-        <strong class="total-amount">{{ totalBalance }}</strong>
+      <div class="header-right">
+        <div id="google_translate_element" class="translate-slot"></div>
+        <div class="total-box">
+          <span class="label">Available Balance</span>
+          <strong class="total-amount">{{ totalBalance }}</strong>
+        </div>
       </div>
     </header>
 
@@ -132,23 +156,53 @@ function submitTransfer() {
         <span class="chevron" :class="{ open: sectionsOpen.accounts }" aria-hidden="true">▾</span>
       </button>
 
-      <div v-show="sectionsOpen.accounts" class="accounts-grid" role="list">
-        <article v-for="acc in accounts" :key="acc.id" :class="['account-card', acc.type]" role="listitem">
-          <div class="acc-top">
-            <h3>{{ acc.name }}</h3>
-            <span :class="['rate-pill', acc.type === 'deposit' ? 'deposit' : 'debt']" tabindex="0">
-              {{ acc.rateLabel }}
-              <span class="tooltip" role="tooltip">
-                {{ acc.type === 'loan' ? 'APR = Annual Percentage Rate. Fixed interest rate on your auto loan.' : acc.type === 'credit' ? 'APR = Annual Percentage Rate. Interest rate charged on carried card balances.' : 'APY = Annual Percentage Yield. Total yearly dividend return including compounding.' }}
+      <div v-show="sectionsOpen.accounts" class="accounts-rows">
+        <div class="accounts-grid" role="list">
+          <article v-for="acc in checkingAccounts" :key="acc.id" :class="['account-card', acc.type]" role="listitem">
+            <div class="acc-top">
+              <h3>{{ acc.name }}</h3>
+              <span class="rate-pill deposit" tabindex="0">
+                {{ acc.rateLabel }}
+                <span class="tooltip" role="tooltip">APY = Annual Percentage Yield. Total yearly dividend return including compounding.</span>
               </span>
-            </span>
-          </div>
-          <p class="acc-num">{{ acc.type === 'credit' ? 'Card' : acc.type === 'loan' ? 'Loan' : 'Account' }} {{ acc.number }}</p>
-          <p class="acc-bal">
-            {{ acc.balance.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) }}
-            <span v-if="acc.type !== 'deposit'" class="bal-note">{{ acc.type === 'loan' ? 'Remaining Principal' : 'Current Balance' }}</span>
-          </p>
-        </article>
+            </div>
+            <p class="acc-num">Account {{ acc.number }}</p>
+            <p class="acc-bal">{{ acc.balance.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) }}</p>
+          </article>
+        </div>
+
+        <div class="accounts-grid" role="list">
+          <article v-for="acc in savingsAccounts" :key="acc.id" :class="['account-card', acc.type]" role="listitem">
+            <div class="acc-top">
+              <h3>{{ acc.name }}</h3>
+              <span class="rate-pill deposit" tabindex="0">
+                {{ acc.rateLabel }}
+                <span class="tooltip" role="tooltip">APY = Annual Percentage Yield. Total yearly dividend return including compounding.</span>
+              </span>
+            </div>
+            <p class="acc-num">Account {{ acc.number }}</p>
+            <p class="acc-bal">{{ acc.balance.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) }}</p>
+          </article>
+        </div>
+
+        <div class="accounts-grid three-col" role="list">
+          <article v-for="acc in loanAndCreditAccounts" :key="acc.id" :class="['account-card', acc.type]" role="listitem">
+            <div class="acc-top">
+              <h3>{{ acc.name }}</h3>
+              <span class="rate-pill debt" tabindex="0">
+                {{ acc.rateLabel }}
+                <span class="tooltip" role="tooltip">
+                  {{ acc.type === 'loan' ? 'APR = Annual Percentage Rate. Fixed interest rate on your auto loan.' : 'APR = Annual Percentage Rate. Interest rate charged on carried card balances.' }}
+                </span>
+              </span>
+            </div>
+            <p class="acc-num">{{ acc.type === 'credit' ? 'Card' : 'Loan' }} {{ acc.number }}</p>
+            <p class="acc-bal">
+              {{ acc.balance.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) }}
+              <span class="bal-note">{{ acc.type === 'loan' ? 'Remaining Principal' : 'Current Balance' }}</span>
+            </p>
+          </article>
+        </div>
       </div>
     </div>
 
@@ -195,7 +249,7 @@ function submitTransfer() {
         </form>
       </div>
 
-<div class="panel-card">
+      <div class="panel-card">
         <button type="button" class="section-toggle compact" :aria-expanded="sectionsOpen.activity" @click="toggleSection('activity')">
           <span>Recent Activity</span>
           <span class="chevron" :class="{ open: sectionsOpen.activity }" aria-hidden="true">▾</span>
@@ -225,6 +279,11 @@ function submitTransfer() {
 .badge { background: rgba(255,255,255,0.18); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; }
 .widget-header h2 { margin: 0.4rem 0 0.2rem; font-size: 1.5rem; }
 .subtitle { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
+.translate-slot :deep(.goog-te-gadget-simple) { background: transparent !important; border: none !important; padding: 0 !important; font-size: 0.85rem !important; font-family: inherit !important; }
+.translate-slot :deep(.goog-te-gadget-icon) { display: none !important; }
+.translate-slot :deep(.goog-te-gadget-simple a),
+.translate-slot :deep(.goog-te-gadget-simple span) { color: #ffffff !important; text-decoration: underline !important; font-weight: 600 !important; border: none !important; }
 .total-box { text-align: right; }
 .total-box .label { display: block; font-size: 0.8rem; opacity: 0.85; }
 .total-amount { font-size: 1.75rem; }
@@ -234,7 +293,11 @@ function submitTransfer() {
 .section-toggle.compact { padding: 0.9rem 1.25rem; border-bottom: 1px solid #eef2f6; border-radius: 8px 8px 0 0; }
 .chevron { font-size: 1.1rem; transition: transform 0.2s ease; display: inline-block; }
 .chevron.open { transform: rotate(180deg); }
-.accounts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; padding: 1.25rem 2rem 1.5rem; }
+.accounts-rows { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 2rem 1.5rem; }
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+@media (min-width: 820px) {
+  .accounts-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+}
 .account-card { border: 1px solid #e1e7ed; border-left: 4px solid #006747; border-radius: 8px; padding: 1rem 1.25rem; background: #fafbfc; }
 .account-card.credit, .account-card.loan { border-left-color: #003b49; }
 .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
