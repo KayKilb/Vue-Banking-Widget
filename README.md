@@ -1,8 +1,8 @@
+<img src="frontend/public/TTCU.webp" alt="TTCU Federal Credit Union" height="54" />
+
 # TTCU Digital Banking Widget (Vue 3 & C#/.NET Demo)
 
-[![Live Demo](https://shields.io)](https://vue-banking-widget.netlify.app)
-
-**Live Demo:** [https://vue-banking-widget.netlify.app](https://vue-banking-widget.netlify.app)
+[![Live Demo](https://shields.io/badge/Live_Demo-Launch_Widget-006747?style=for-the-badge&logo=netlify&logoColor=white)](https://vue-banking-widget.netlify.app)
 
 A modular, WCAG-accessible **Account Summary, Transfers & Payments, and Recent Activity** widget built with **Vue 3 (Composition API)**, **TypeScript**, and a companion **C# / .NET Web API** backend.
 
