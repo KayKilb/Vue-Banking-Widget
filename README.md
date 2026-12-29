@@ -7,13 +7,13 @@ A modular, WCAG-accessible **Account Summary, Transfers & Payments, and Recent A
 ## Widget Preview
 
 ### Account Summary & Branded Header
-![TTCU Digital Banking Account Summary](docs/images/AccountOverview.png)
+![TTCU Digital Banking Account Summary](docs/images/AccountOverview.png?v=2)
 
 ### Transfers & Payments
-![Transfers and Payments Form](docs/images/QuickTransferCardPayment.png)
+![Transfers and Payments Form](docs/images/QuickTransferCardPayment.png?v=2)
 
 ### Recent Activity
-![Recent Activity Ledger](docs/images/RecentActivity.png)
+![Recent Activity Ledger](docs/images/RecentActivity.png?v=2)
 
 ---
 
