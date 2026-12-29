@@ -6,20 +6,22 @@
     <title>TTCU Digital Banking</title>
   </head>
   <body style="background-color: #f4f6f9; margin: 0; font-family: system-ui, -apple-system, sans-serif;">
+    <!-- Floating Google Translate selector scoped to Tulsa metro languages -->
     <div id="google_translate_element" style="position: fixed; top: 12px; right: 16px; z-index: 9999;"></div>
 
+    <!-- Root mount target for the Vue 3 banking widget -->
     <div id="app"></div>
 
     <script type="text/javascript">
       function googleTranslateElementInit() {
         new google.translate.TranslateElement({
-          pageLanguage: 'en',
-          includedLanguages: 'en,es,vi,hmn',
+          pageLanguage: "en",
+          includedLanguages: "en,es,vi,hmn",
           layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-        }, 'google_translate_element');
+        }, "google_translate_element");
       }
     </script>
-    <script type="text/javascript" src="https://google.com"></script>
-    <script type="module" src="/src/main.js"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

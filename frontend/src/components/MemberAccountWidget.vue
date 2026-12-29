@@ -136,10 +136,13 @@ function submitTransfer() {
 <template>
   <section class="ttcu-widget" aria-labelledby="widget-heading">
     <header class="widget-header">
-      <div>
-        <span class="badge">TTCU Digital Banking</span>
-        <h2 id="widget-heading">Account Overview</h2>
-        <p class="subtitle">Welcome back, {{ memberName }} (Member {{ memberNumber }})</p>
+      <div class="header-left">
+        <img src="/TTCU.webp" alt="TTCU Federal Credit Union" class="brand-logo" />
+        <div>
+          <span class="badge">Digital Banking</span>
+          <h2 id="widget-heading">Account Overview</h2>
+          <p class="subtitle">Welcome back, {{ memberName }} (Member {{ memberNumber }})</p>
+        </div>
       </div>
       <div class="header-right">
         <div id="google_translate_element" class="translate-slot"></div>
@@ -209,15 +212,15 @@ function submitTransfer() {
     <div class="widget-body-grid">
       <div class="panel-card">
         <button type="button" class="section-toggle compact" :aria-expanded="sectionsOpen.transfer" @click="toggleSection('transfer')">
-          <span>Quick Transfer & Card Payment</span>
+          <span>Transfers & Payments</span>
           <span class="chevron" :class="{ open: sectionsOpen.transfer }" aria-hidden="true">▾</span>
         </button>
 
         <form v-show="sectionsOpen.transfer" class="panel-body" @submit.prevent="submitTransfer" novalidate>
           <div class="form-group">
-            <label for="from-acc" class="sr-only">From Deposit Account</label>
+            <label for="from-acc" class="sr-only">Transfer From (Checking or Savings)</label>
             <select id="from-acc" v-model="fromAccount" :class="{ placeholder: !fromAccount }">
-              <option value="" disabled>From Deposit Account</option>
+              <option value="" disabled>Transfer From (Checking or Savings)</option>
               <option v-for="acc in depositAccounts" :key="acc.id" :value="acc.id">
                 {{ acc.name }} ({{ acc.number }}) — ${{ acc.balance.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
               </option>
@@ -225,9 +228,9 @@ function submitTransfer() {
           </div>
 
           <div class="form-group">
-            <label for="to-acc" class="sr-only">To Account / Credit Card</label>
+            <label for="to-acc" class="sr-only">Pay To (Account, Loan, or Card)</label>
             <select id="to-acc" v-model="toAccount" :class="{ placeholder: !toAccount }">
-              <option value="" disabled>To Account / Credit Card</option>
+              <option value="" disabled>Pay To (Account, Loan, or Card)</option>
               <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
                 {{ acc.name }} ({{ acc.number }})
               </option>
@@ -235,16 +238,16 @@ function submitTransfer() {
           </div>
 
           <div class="form-group amount-wrapper">
-            <label for="amount-input" class="sr-only">Amount (USD)</label>
+            <label for="amount-input" class="sr-only">0.00</label>
             <span class="currency-prefix" aria-hidden="true">$</span>
-            <input id="amount-input" v-model="transferAmount" type="number" step="0.01" min="0.01" placeholder="Amount (0.00)" />
+            <input id="amount-input" v-model="transferAmount" type="number" step="0.01" min="0.01" placeholder="0.00" />
           </div>
 
           <p v-if="isBsaFlagged" class="bsa-notice" role="status">
             Note: Transfers of $10,000+ trigger automated Bank Secrecy Act (BSA) audit logging.
           </p>
 
-          <button type="submit" class="btn-primary">Submit Transfer</button>
+          <button type="submit" class="btn-primary">Complete Transfer</button>
           <p v-if="feedbackMessage" :class="['feedback', feedbackType]" role="alert">{{ feedbackMessage }}</p>
         </form>
       </div>
@@ -276,6 +279,16 @@ function submitTransfer() {
 <style scoped>
 .ttcu-widget { max-width: 920px; margin: 2rem auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 38, 62, 0.08); overflow: hidden; border: 1px solid #dce3ea; }
 .widget-header { background: linear-gradient(135deg, #003b49 0%, #006747 100%); color: #fff; padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.header-left { display: flex; align-items: center; gap: 1rem; }
+.brand-logo {
+  height: 48px;
+  width: auto;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  filter: brightness(0) invert(1);
+}
 .badge { background: rgba(255,255,255,0.18); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; }
 .widget-header h2 { margin: 0.4rem 0 0.2rem; font-size: 1.5rem; }
 .subtitle { margin: 0; opacity: 0.9; font-size: 0.9rem; }
@@ -329,10 +342,11 @@ select:focus, input:focus { outline: none; border-color: #006747; background-col
 .feedback.error { background: #fdecea; color: #a61d24; }
 .feedback.success { background: #e6f4ee; color: #005a3c; }
 .tx-list { list-style: none; padding: 0; margin: 0; }
-.tx-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #eef2f6; gap: 0.75rem; }
+.tx-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid #eef2f6; gap: 1.25rem; }
+.tx-item > div { flex: 1; min-width: 0; }
 .tx-item:first-child { padding-top: 0; }
 .tx-item:last-child { border-bottom: none; padding-bottom: 0; }
-.tx-item strong { color: #006747; font-weight: 700; }
+.tx-item strong { color: #006747; font-weight: 700; display: block; line-height: 1.3; }
 .tx-meta { display: block; font-size: 0.8rem; color: #64748b; margin-top: 0.15rem; }
 .tx-amt { font-weight: 600; color: #1e293b; white-space: nowrap; }
 .tx-amt.positive { color: #006747; }
