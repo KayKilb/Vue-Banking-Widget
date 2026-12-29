@@ -1,6 +1,6 @@
 <img src="frontend/public/TTCU.webp" alt="TTCU Federal Credit Union" height="54" />
 
-# TTCU Digital Banking Widget (Vue 3 & C#/.NET Demo)
+# Digital Banking Widget (Vue 3 & C#/.NET Demo)
 
 [![Live Demo](https://shields.io/badge/Live_Demo-Launch_Widget-006747?style=for-the-badge&logo=netlify&logoColor=white)](https://vue-banking-widget.netlify.app)
 
