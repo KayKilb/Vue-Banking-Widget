@@ -1,6 +1,6 @@
 @BankingWidgetApi_HostAddress = http://localhost:5198
 
-### Fetch Member Accounts (5 Deposits + 2 Credit Cards)
+### Fetch Member Accounts (4 Deposits + 1 Auto Loan + 2 Credit Cards)
 GET {{BankingWidgetApi_HostAddress}}/api/v1/accounts/M-4821
 Accept: application/json
 
@@ -14,6 +14,18 @@ Content-Type: application/json
   "fromAccountId": "sav-03",
   "toAccountId": "chk-01",
   "amount": 250.00
+}
+
+###
+
+### Execute Auto Loan Payment (CC Payoff Fund -> TTCU Auto Loan)
+POST {{BankingWidgetApi_HostAddress}}/api/v1/accounts/transfer
+Content-Type: application/json
+
+{
+  "fromAccountId": "sav-03",
+  "toAccountId": "loan-05",
+  "amount": 385.00
 }
 
 ###

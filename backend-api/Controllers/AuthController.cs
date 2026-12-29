@@ -4,6 +4,7 @@ using System.Security.Claims;
 
 namespace BankingWidgetApi.Controllers;
 
+// Handles JWT session validation and member-level access checks for the Alkami host portal
 [ApiController]
 [Route("api/v1/[controller]")]
 public class AuthController : ControllerBase
@@ -15,7 +16,7 @@ public class AuthController : ControllerBase
         _logger = logger;
     }
 
-    // Validates the active OAuth2 / JWT Bearer session passed by the Alkami host portal
+    // Verifies the incoming JWT Bearer token and returns the active member's scopes
     [Authorize]
     [HttpGet("session")]
     public IActionResult ValidateMemberSession()
@@ -38,7 +39,7 @@ public class AuthController : ControllerBase
         });
     }
 
-    // Verifies the JWT member_id claim matches the requested account owner (IDOR protection)
+    // Ensures the JWT member_id matches the requested account owner (prevents cross-member access)
     public static bool IsAuthorizedForMember(ClaimsPrincipal user, string requestedMemberId)
     {
         var tokenMemberId = user.FindFirstValue("member_id");
