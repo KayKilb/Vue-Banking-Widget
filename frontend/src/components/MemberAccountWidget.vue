@@ -267,7 +267,13 @@ function submitTransfer() {
   border-radius: 10px;
   filter: brightness(0) invert(1);
 }
-.subtitle { margin: 0 0 0.45rem; opacity: 0.95; font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+.subtitle { margin: 0 0 0.45rem; opacity: 0.95; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+.header-left > div { min-width: 0; }
+@media (max-width: 640px) {
+  .widget-header { padding: 1.25rem; flex-direction: column; align-items: flex-start; }
+  .header-right { align-items: flex-start; margin-left: 0; width: 100%; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.18); }
+  .total-box { text-align: left; }
+}
 @media (max-width: 600px) {
   .widget-header { padding: 1.25rem; flex-direction: column; align-items: flex-start; }
   .header-right { align-items: flex-start; margin-left: 0; width: 100%; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.18); }
