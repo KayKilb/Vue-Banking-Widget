@@ -113,16 +113,16 @@ function submitTransfer() {
 </script>
 
 <template>
-  <section class="ttcu-widget" aria-labelledby="widget-heading">
+  <section class="ttcu-widget" aria-label="TTCU Digital Banking">
     <header class="widget-header">
       <div class="header-left">
         <img src="/TTCU.webp" alt="TTCU Federal Credit Union" class="brand-logo" />
         <div>
-          <span class="badge">Digital Banking</span>
-          <h2 id="widget-heading">Account Overview</h2>
           <p class="subtitle">Welcome back, {{ memberName }} (Member {{ memberNumber }})</p>
+          <span class="badge">Digital Banking</span>
         </div>
       </div>
+
       <div class="header-right">
         <div class="total-box">
           <span class="label">Available Balance</span>
@@ -133,7 +133,7 @@ function submitTransfer() {
 
     <div class="collapsible-section">
       <button type="button" class="section-toggle" :aria-expanded="sectionsOpen.accounts" @click="toggleSection('accounts')">
-        <span>Accounts, Loans & Credit Cards ({{ accounts.length }})</span>
+        <span>Account Summary ({{ accounts.length }})</span>
         <span class="chevron" :class="{ open: sectionsOpen.accounts }" aria-hidden="true">▾</span>
       </button>
 
@@ -216,7 +216,7 @@ function submitTransfer() {
           </div>
 
           <div class="form-group amount-wrapper">
-            <label for="amount-input" class="sr-only">0.00</label>
+            <label for="amount-input" class="sr-only">Amount (USD)</label>
             <span class="currency-prefix" aria-hidden="true">$</span>
             <input id="amount-input" v-model="transferAmount" type="number" step="0.01" min="0.01" placeholder="0.00" />
           </div>
@@ -259,7 +259,7 @@ function submitTransfer() {
 .widget-header { background: linear-gradient(135deg, #003b49 0%, #006747 100%); color: #fff; padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .header-left { display: flex; align-items: center; gap: 1rem; }
 .brand-logo {
-  height: 48px;
+  height: 62px;
   width: auto;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -267,17 +267,17 @@ function submitTransfer() {
   border-radius: 10px;
   filter: brightness(0) invert(1);
 }
-.badge { background: rgba(255,255,255,0.18); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; }
-.widget-header h2 { margin: 0.4rem 0 0.2rem; font-size: 1.5rem; }
-.subtitle { margin: 0; opacity: 0.9; font-size: 0.9rem; }
-.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
-.translate-slot :deep(.goog-te-gadget-simple) { background: transparent !important; border: none !important; padding: 0 !important; font-size: 0.85rem !important; font-family: inherit !important; }
-.translate-slot :deep(.goog-te-gadget-icon) { display: none !important; }
-.translate-slot :deep(.goog-te-gadget-simple a),
-.translate-slot :deep(.goog-te-gadget-simple span) { color: #ffffff !important; text-decoration: underline !important; font-weight: 600 !important; border: none !important; }
+.subtitle { margin: 0 0 0.45rem; opacity: 0.95; font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; }
+.header-right { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; }
 .total-box { text-align: right; }
 .total-box .label { display: block; font-size: 0.8rem; opacity: 0.85; }
 .total-amount { font-size: 1.75rem; }
+@media (max-width: 768px) {
+  .widget-header { grid-template-columns: 1fr; text-align: center; }
+  .header-left, .header-center, .header-right { justify-self: center; align-items: center; }
+  .total-box { text-align: center; }
+}
 .collapsible-section { border-bottom: 1px solid #eef2f6; }
 .section-toggle { width: 100%; background: #f8fafc; border: none; padding: 0.95rem 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 700; color: #003b49; cursor: pointer; text-align: left; }
 .section-toggle:hover { background: #f1f5f9; }
