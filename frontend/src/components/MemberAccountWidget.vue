@@ -1,30 +1,9 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   memberName: { type: String, default: 'Kaylene Hess' },
   memberNumber: { type: String, default: '•••• 4821' }
-})
-
-onMounted(() => {
-  window.googleTranslateElementInit = () => {
-    new window.google.translate.TranslateElement(
-      {
-        pageLanguage: 'en',
-        includedLanguages: 'en,es,vi,hmn',
-        layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
-      },
-      'google_translate_element'
-    )
-  }
-
-  if (!document.getElementById('google-translate-script')) {
-    const script = document.createElement('script')
-    script.id = 'google-translate-script'
-    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-    script.async = true
-    document.body.appendChild(script)
-  }
 })
 
 const sectionsOpen = ref({ accounts: true, transfer: true, activity: true })
@@ -145,7 +124,6 @@ function submitTransfer() {
         </div>
       </div>
       <div class="header-right">
-        <div id="google_translate_element" class="translate-slot"></div>
         <div class="total-box">
           <span class="label">Available Balance</span>
           <strong class="total-amount">{{ totalBalance }}</strong>
