@@ -1,4 +1,4 @@
-<img src="frontend/public/TTCU.webp" alt="TTCU Federal Credit Union" height="54" />
+<img src="frontend/public/TTCU.webp" alt="TTCU Federal Credit Union" height="100" />
 
 # Digital Banking Widget (Vue 3 & C#/.NET Demo)
 
