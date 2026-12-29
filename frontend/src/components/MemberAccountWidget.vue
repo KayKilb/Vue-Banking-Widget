@@ -263,7 +263,7 @@ function submitTransfer() {
   width: auto;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 0.4rem 0.7rem;
+  padding: 0.2rem 0.5rem;
   border-radius: 10px;
   filter: brightness(0) invert(1);
 }
